@@ -1,10 +1,10 @@
 import { createSnapshotStore, type SnapshotStore } from '@deepseek-ai/dsh-client-store'
 import type { SettingsPathOpView } from '@deepseek-ai/dsh-api-remotes/client'
 import type { ConfigForm } from '@deepseek-ai/dsh-client-ui-settings/client'
-import { isBuiltInPreset } from '@deepseek-ai/dsh-agent-preset-registry/display'
 import {
   HIDDEN_IDS_FIELD, ORDER_IDS_FIELD, hasUserOverride, type VisibilitySettings,
 } from '../settings.ts'
+import { isShippedPreset } from './preset-copy.ts'
 import type { PresetRecord, RosterState, VisibilityState } from './types.ts'
 
 /** Browser-local preference key. Kept as a fallback for non-loopback pages. */
@@ -46,11 +46,12 @@ export function orderedPresets<T extends { readonly id: string }>(
  * Whether the Coding Tools preference withholds this preset. DSH applies
  * exactly this rule to its own surfaces: the shipped PTC and Minimal presets
  * are unavailable while Coding Tools is off, and every other preset — Standard,
- * Creator, custom declarations — stays selectable. A declaration that publishes
- * its own name for a shipped id owns its behavior, so it is never withheld.
+ * Chat, Creator, custom declarations — stays selectable. A declaration that
+ * publishes its own name for a shipped id owns its behavior, so it is never
+ * withheld.
  */
 export function requiresCodingTools(preset: PresetRecord): boolean {
-  return isBuiltInPreset(preset) && (preset.id === 'ptc' || preset.id === 'minimal')
+  return isShippedPreset(preset) && (preset.id === 'ptc' || preset.id === 'minimal')
 }
 
 /**

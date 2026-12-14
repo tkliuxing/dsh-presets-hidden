@@ -10,6 +10,7 @@ export type PresetVisibilityKey =
   | 'pickerHint' | 'switchRefused' | 'switchLabel' | 'resetOrder'
   | 'moveUp' | 'moveDown' | 'moveUpLabel' | 'moveDownLabel' | 'reorderFilteredHint'
   | 'presetStandardName' | 'presetStandardDescription'
+  | 'presetChatName' | 'presetChatDescription'
   | 'presetPtcName' | 'presetPtcDescription'
   | 'presetMinimalName' | 'presetMinimalDescription'
   | 'presetCordisName' | 'presetCordisDescription'
@@ -54,6 +55,8 @@ export const en: Record<PresetVisibilityKey, string> = {
   switchLabel: 'Show {name} in the new-session picker',
   presetStandardName: 'Standard mode',
   presetStandardDescription: 'Full coding agent with file editing, shell, file and web search, skills, planning, goals, subagents, and workflows.',
+  presetChatName: 'Chat mode',
+  presetChatDescription: 'Conversational agent with web search and page reading only: no file editing, no shell, no code execution.',
   presetPtcName: 'PTC mode',
   presetPtcDescription: 'Full coding agent without the workflow tool; other tools are exposed through the PTC mode SDK.',
   presetMinimalName: 'Minimal mode',
@@ -102,6 +105,8 @@ export const zh: Record<PresetVisibilityKey, string> = {
   switchLabel: '在新会话选择器中显示「{name}」',
   presetStandardName: '标准模式',
   presetStandardDescription: '功能完整的编码 Agent，支持文件编辑、Shell、文件与网页检索、Skills、计划、目标、子代理和工作流。',
+  presetChatName: '聊天模式',
+  presetChatDescription: '以对话为主的 Agent，只提供网页检索与页面阅读，不支持文件编辑、Shell 与代码执行。',
   presetPtcName: 'PTC 模式',
   presetPtcDescription: '功能完整的编码 Agent，但默认不提供 workflow 工具；其他工具通过 PTC 模式 SDK 呈现。',
   presetMinimalName: '极简模式',

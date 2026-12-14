@@ -6,10 +6,10 @@ import {
   IconRefreshOutlineRegular,
   IconSearchOutlineRegular,
 } from '@deepseek-ai/dsh-client-ui-primitives'
-import { isBuiltInPreset, presetDisplayText } from '@deepseek-ai/dsh-agent-preset-registry/display'
 import type { VisibilityFace } from './types.ts'
 import type { PresetVisibilityKey } from './locales.ts'
 import { searchablePresetText } from './locales.ts'
+import { isShippedPreset, presetDisplayCopy } from './preset-copy.ts'
 import { orderedPresets, requiresCodingTools } from './visibility-store.ts'
 
 export type PresetVisibilitySectionProps =
@@ -35,7 +35,7 @@ export function PresetVisibilitySection(props: PresetVisibilitySectionProps) {
   }, [load])
 
   const rows = orderedPresets(roster.presets, visibility.orderIds).map((preset) => {
-    const text = presetDisplayText(preset, t)
+    const text = presetDisplayCopy(preset, t)
     return { preset, text, hidden: hidden.has(preset.id) }
   })
   const rosterIds = rows.map(row => row.preset.id)
@@ -155,7 +155,7 @@ export function PresetVisibilitySection(props: PresetVisibilitySectionProps) {
                       <div className="dph-row__top">
                         <span className="dph-row__name">{text.name}</span>
                         <span className="dph-badge">
-                          {t(isBuiltInPreset(preset) ? 'builtInBadge' : 'customBadge')}
+                          {t(isShippedPreset(preset) ? 'builtInBadge' : 'customBadge')}
                         </span>
                         {preset.isDefault === true
                           ? <span className="dph-badge">{t('defaultBadge')}</span>

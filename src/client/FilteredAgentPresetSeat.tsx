@@ -7,8 +7,8 @@ import {
   Menu,
   Toast,
 } from '@deepseek-ai/dsh-client-ui-primitives'
-import { presetDisplayText } from '@deepseek-ai/dsh-agent-preset-registry/display'
 import type { SeatFace } from './types.ts'
+import { presetDisplayCopy } from './preset-copy.ts'
 import { offeredPresets } from './visibility-store.ts'
 
 export type FilteredAgentPresetSeatProps =
@@ -56,7 +56,7 @@ export function FilteredAgentPresetSeat(props: FilteredAgentPresetSeatProps) {
   if (options.length === 0) return null
   const chosen = options.find(preset => preset.id === seat.current) ?? options[0]
   if (chosen === undefined) return null
-  const chosenText = presetDisplayText(chosen, t)
+  const chosenText = presetDisplayCopy(chosen, t)
 
   return (
     <>
@@ -64,7 +64,7 @@ export function FilteredAgentPresetSeat(props: FilteredAgentPresetSeatProps) {
         open={open}
         onClose={() => { setOpen(false) }}
         items={options.map((preset) => {
-          const text = presetDisplayText(preset, t)
+          const text = presetDisplayCopy(preset, t)
           return {
             id: preset.id,
             label: (
@@ -79,7 +79,7 @@ export function FilteredAgentPresetSeat(props: FilteredAgentPresetSeatProps) {
         onSelect={(id) => {
           setOpen(false)
           const picked = options.find(preset => preset.id === id)
-          const name = picked === undefined ? id : presetDisplayText(picked, t).name
+          const name = picked === undefined ? id : presetDisplayCopy(picked, t).name
           void select(id).then((refusal) => {
             if (refusal === undefined) return
             toastId.current += 1
